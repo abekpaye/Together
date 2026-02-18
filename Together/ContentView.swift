@@ -8,14 +8,41 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    init() {
+        UITabBar.appearance().tintColor = UIColor.systemGreen
+    }
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+
+            NavigationStack {
+                HomeView()
+            }
+            .tabItem {
+                Image(systemName: "house.fill")
+                Text("Басты бет")
+            }
+
+            EventsView()
+                .tabItem {
+                    Image(systemName: "calendar")
+                    Text("Іс-шаралар")
+                }
+
+            ChatsView()
+                .tabItem {
+                    Image(systemName: "bubble.left.and.bubble.right.fill")
+                    Text("Чаттар")
+                }
+
+            ProfileView()
+                .tabItem {
+                    Image(systemName: "person.crop.circle.fill")
+                    Text("Профиль")
+                }
         }
-        .padding()
+
     }
 }
 
